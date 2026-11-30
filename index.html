@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cocina Secreta de la Ciencia</title>
+
+<style>
+:root{
+--azul:#2563eb;
+--verde:#22c55e;
+--morado:#7c3aed;
+--amarillo:#f59e0b;
+--rojo:#ef4444;
+--gris:#e5e7eb;
+--oscuro:#1e293b;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#dbeafe,#eff6ff,#fef9c3);
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.hero{
+background:white;
+border-radius:25px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+margin-bottom:20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:2.2rem;
+color:var(--oscuro);
+}
+
+.hero p{
+margin-top:10px;
+font-size:1.1rem;
+}
+
+.progress-card{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.progress-bar{
+height:30px;
+background:var(--gris);
+border-radius:999px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--verde),var(--azul),var(--morado));
+transition:.5s;
+}
+
+.progress-text{
+margin-top:10px;
+font-weight:bold;
+text-align:center;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+padding:18px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+transition:.3s;
+border:3px solid transparent;
+}
+
+.card.complete{
+border-color:var(--verde);
+background:#f0fdf4;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+label{
+display:block;
+font-weight:600;
+margin-bottom:8px;
+}
+
+textarea,input{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:2px solid #cbd5e1;
+font-size:1rem;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+.quality{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.check{
+margin:8px 0;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+button{
+border:none;
+padding:14px 24px;
+border-radius:14px;
+cursor:pointer;
+font-weight:bold;
+font-size:1rem;
+}
+
+.primary{
+background:var(--azul);
+color:white;
+}
+
+.secondary{
+background:#64748b;
+color:white;
+}
+
+.certificate{
+margin-top:20px;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+display:none;
+}
+
+.badges{
+margin-top:15px;
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.badge{
+background:#fef3c7;
+padding:8px 14px;
+border-radius:999px;
+font-weight:bold;
+}
+
+.feedback{
+margin-top:15px;
+padding:15px;
+border-radius:15px;
+background:#eef2ff;
+}
+
+.footer{
+margin-top:20px;
+text-align:center;
+font-size:.9rem;
+color:#334155;
+}
+
+.confetti{
+font-size:2rem;
+animation:float 1s infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-10px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+<h1>🧪🍲 La Cocina Secreta de la Ciencia</h1>
+<p>
+Completa la receta de divulgación científica y obtén tu diploma de
+<strong>Maestro Divulgador Científico</strong>.
+</p>
+</div>
+
+<div class="progress-card">
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="progress-text" id="progressText">
+0% completado
+</div>
+</div>
+
+<div class="cards" id="cards">
+
+<div class="card">
+<h3>👥 Equipo</h3>
+<input id="equipo">
+</div>
+
+<div class="card">
+<h3>❓ Pregunta curiosa</h3>
+<input id="preguntaCuriosa">
+</div>
+
+<div class="card">
+<h3>🎯 1. Título llamativo</h3>
+<input class="campo">
+</div>
+
+<div class="card">
+<h3>🎣 2. Pregunta o dato gancho</h3>
+<textarea class="campo"></textarea>
+</div>
+
+<div class="card">
+<h3>🔬 3. Explicación científica</h3>
+<textarea class="campo"></textarea>
+</div>
+
+<div class="card">
+<h3>🏠 4. Comparación cotidiana</h3>
+<textarea class="campo"></textarea>
+</div>
+
+<div class="card">
+<h3>📏 5. Dato preciso</h3>
+<textarea class="campo"></textarea>
+</div>
+
+<div class="card">
+<h3>💡 6. Cierre reflexivo</h3>
+<textarea class="campo"></textarea>
+</div>
+
+<div class="card">
+<h3>📚 7. Fuente</h3>
+<input class="campo">
+</div>
+
+</div>
+
+<div class="quality">
+<h2>✅ Control de calidad</h2>
+
+<div class="check">
+<input type="checkbox" class="revision">
+Mayúsculas y puntos
+</div>
+
+<div class="check">
+<input type="checkbox" class="revision">
+Acentos correctos
+</div>
+
+<div class="check">
+<input type="checkbox" class="revision">
+Se entiende al leerlo en voz alta
+</div>
+</div>
+
+<div class="buttons">
+<button class="primary" onclick="evaluar()">
+🏆 Obtener diploma
+</button>
+
+<button class="secondary" onclick="reiniciar()">
+🔄 Empezar de nuevo
+</button>
+</div>
+
+<div id="feedback" class="feedback">
+Completa los ingredientes para comenzar la misión.
+</div>
+
+<div id="certificate" class="certificate">
+</div>
+
+<div class="footer">
+Creado para la revisión de textos de divulgación científica.
+</div>
+
+</div>
+
+<script>
+
+const campos = document.querySelectorAll(".campo");
+const revisiones = document.querySelectorAll(".revision");
+
+function actualizarProgreso(){
+
+let completados = 0;
+
+campos.forEach((campo)=>{
+
+const card = campo.closest(".card");
+
+if(campo.value.trim()!==""){
+completados++;
+card.classList.add("complete");
+}
+else{
+card.classList.remove("complete");
+}
+
+});
+
+revisiones.forEach(ch=>{
+if(ch.checked) completados++;
+});
+
+const total = campos.length + revisiones.length;
+
+const porcentaje = Math.round((completados/total)*100);
+
+document.getElementById("progressFill").style.width =
+porcentaje + "%";
+
+document.getElementById("progressText").innerHTML =
+porcentaje + "% completado";
+
+return porcentaje;
+}
+
+document.addEventListener("input", actualizarProgreso);
+document.addEventListener("change", actualizarProgreso);
+
+function evaluar(){
+
+const porcentaje = actualizarProgreso();
+
+let feedback = [];
+let medallas = [];
+
+const explicacion = campos[2].value.toLowerCase();
+const comparacion = campos[3].value.toLowerCase();
+const dato = campos[4].value;
+const cierre = campos[5].value;
+const fuente = campos[6].value;
+
+if(explicacion.includes("es decir")){
+medallas.push("🔬 Traductor Científico");
+}else{
+feedback.push("Añade la expresión 'es decir' en la explicación.");
+}
+
+if(comparacion.includes("es como")){
+medallas.push("🏠 Conector de Ideas");
+}else{
+feedback.push("Utiliza la expresión 'es como' en tu comparación.");
+}
+
+if(/\d/.test(dato)){
+medallas.push("📏 Maestro del Dato");
+}else{
+feedback.push("Incluye un dato numérico o una medida.");
+}
+
+if(fuente.trim().length>5){
+medallas.push("📚 Investigador Responsable");
+}else{
+feedback.push("Añade una fuente.");
+}
+
+if(cierre.trim().length>20){
+medallas.push("💡 Comunicador Científico");
+}
+
+let nivel = "";
+
+if(porcentaje===100){
+nivel = "👑 MAESTRO DIVULGADOR CIENTÍFICO";
+}else if(porcentaje>=80){
+nivel = "🥇 DIVULGADOR EXPERTO";
+}else if(porcentaje>=60){
+nivel = "🥈 EXPLORADOR DEL CONOCIMIENTO";
+}else{
+nivel = "🥉 APRENDIZ DE DIVULGACIÓN";
+}
+
+document.getElementById("feedback").innerHTML=
+`
+<h3>${nivel}</h3>
+<p>Puntuación: <strong>${porcentaje}%</strong></p>
+<p>${feedback.length===0 ? "✅ ¡Excelente trabajo!" : feedback.join("<br>")}</p>
+`;
+
+let insignias = "";
+
+medallas.forEach(m=>{
+insignias += `<span class="badge">${m}</span>`;
+});
+
+const equipo =
+document.getElementById("equipo").value || "Sin nombre";
+
+document.getElementById("certificate").style.display="block";
+
+document.getElementById("certificate").innerHTML=`
+<div style="text-align:center">
+<div class="confetti">🎉🏆🎉</div>
+
+<h1>CERTIFICADO OFICIAL</h1>
+
+<p style="margin-top:20px">
+Se otorga al equipo:
+</p>
+
+<h2>${equipo}</h2>
+
+<p style="margin-top:20px">
+por completar la Receta de Divulgación Científica.
+</p>
+
+<h2 style="margin-top:15px">
+${nivel}
+</h2>
+
+<h3>
+Puntuación final: ${porcentaje}/100
+</h3>
+
+<div class="badges">
+${insignias}
+</div>
+
+<p style="margin-top:20px">
+Sigue compartiendo la ciencia con el mundo.
+</p>
+</div>
+`;
+
+}
+
+function reiniciar(){
+
+document.querySelectorAll("input, textarea")
+.forEach(c=>{
+
+if(c.type==="checkbox"){
+c.checked=false;
+}else{
+c.value="";
+}
+
+});
+
+document.getElementById("certificate").style.display="none";
+
+document.getElementById("feedback").innerHTML=
+"Completa los ingredientes para comenzar la misión.";
+
+actualizarProgreso();
+}
+
+</script>
+
+</body>
+</html>
