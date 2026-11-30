@@ -1,1 +1,1 @@
-# Receta-divulgaci-n-cient-fica
+# Receta-divulgacion-cientifica
